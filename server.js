@@ -1,0 +1,16 @@
+import 'dotenv/config';
+import express from 'express';
+import news from './api/news.js';
+import health from './api/health.js';
+import article from './api/article-full.js';
+import translate from './api/translate.js';
+import {fileURLToPath} from 'node:url';
+const app=express();
+app.disable('x-powered-by');
+app.use(express.json({limit:'64kb'}));
+app.all('/api/health',health);
+app.all('/api/news',news);
+app.all('/api/article-full',article);
+app.all('/api/translate',translate);
+app.use(express.static(fileURLToPath(new URL('./public',import.meta.url)),{dotfiles:'deny'}));
+app.listen(Number(process.env.PORT||3000),'127.0.0.1',()=>console.log('Aurum News | http://localhost:'+(process.env.PORT||3000)));
